@@ -2,11 +2,7 @@
 
 AgentInsight AI is a full-stack multi-agent business intelligence platform. Upload a CSV or Excel dataset to run automated data auditing, exploratory analysis, machine learning anomaly detection, natural-language SQL querying, and executive reporting. Each user gets an isolated workspace with persistent run history.
 
-## Screenshots
-
-![Landing Page](docs/screenshots/landing-page.png)
-![Exploratory Data Analysis](docs/screenshots/eda-dashboard.png)
-![Business Insights](docs/screenshots/business-insights.png)
+![AgentInsight AI Architecture Overview](docs/screenshots/landing-page.png)
 
 ## Who It Is For
 
@@ -74,6 +70,14 @@ npm run dev
 4. Wait for the background job pipeline to finish.
 5. Open **Data Quality**, **EDA**, **Ask** (SQL and RAG), **ML Insights**, **Insights**, or **History** to inspect results or export reports.
 
+| Data Quality | Exploratory Data Analysis |
+|---|---|
+| ![Data Quality](docs/screenshots/data-quality.png) | ![EDA](docs/screenshots/eda-dashboard.png) |
+
+| SQL and RAG Assistant | Business Insights |
+|---|---|
+| ![SQL Assistant](docs/screenshots/sql-rag-assistant.png) | ![Business Insights](docs/screenshots/business-insights.png) |
+
 ## Folder Structure
 
 ```text
@@ -96,7 +100,7 @@ insight/
 
 ## Troubleshooting
 
-- **Frontend shows backend offline or proxy errors:** Confirm the backend is running on `http://127.0.0.1:8000` (Vite proxies `/api` and `/health` to port `8000`).
-- **Missing Python environment in `backend/run.bat`:** Run `setup_backend.bat` from the root or ensure `.venv` exists with `backend/requirements.txt` installed.
-- **File upload rejected:** Default limits in `backend/config.py` are 20 MB per upload, 100,000 rows, and 200 columns.
-- **Only basic SQL questions work:** Add a valid `GROQ_API_KEY` in `backend/.env` and restart the backend.
+- **Backend offline or proxy errors:** Confirm the backend runs on `http://127.0.0.1:8000` (Vite proxies `/api` and `/health` there).
+- **Missing Python environment:** Run `setup_backend.bat` or create `.venv` and install `backend/requirements.txt`.
+- **Upload rejected:** Default limits in `backend/config.py` are 20 MB, 100,000 rows, and 200 columns.
+- **Only basic SQL works:** Add `GROQ_API_KEY` in `backend/.env` and restart the backend.
